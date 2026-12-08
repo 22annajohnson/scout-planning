@@ -12,7 +12,7 @@ Canonical legacy wire definitions: `scout-backend/contracts/v1/` on Damon's `cod
 
 ## Immediate milestone (latest user instruction)
 
-Before any onboarding persistence expansion, native iOS must sign in through the supplied development Supabase project, send its access token to the local Spring Boot `GET /v1/session`, and receive the matching verified JWT user ID. Backend endpoint exists on the working branch and local anonymous requests return 401. User confirmed callback `scout://auth/callback` is allowlisted and supplied a dev account. Direct real-project backend proof passed. Stephan’s SignedSession.xcresult records native sign-in/BFF ID equality, restoration of the same identity, and local sign-out followed by no session. The persistence expansion gate is satisfied; manual UI sign-in has not been reported.
+Before any onboarding persistence expansion, native iOS must sign in through the supplied development Supabase project, send its access token to the local Spring Boot `GET /v1/session`, and receive the matching verified JWT user ID. Backend endpoint exists on the working branch and local anonymous requests return 401. User confirmed callback `scout://auth/callback` is allowlisted and supplied a dev account. Direct real-project backend proof passed. Stephan’s SignedSession.xcresult records native sign-in/BFF ID equality, restoration of the same identity, and local sign-out followed by no session. The persistence expansion gate is satisfied; manual checklist subsequently passed as recorded in the user-testing evidence below.
 
 ## Delivery checklist
 
@@ -82,6 +82,17 @@ Before expanding flow, production screens must be built by Java composers from r
 - Damon owns typed models/composers/context/schema and shared fixtures; Stephan owns generalized native decoding/rendering in native #10. Dependency: review paired grammar/fixtures before expanding auth/onboarding compositions. Native preserves ordered children, recursive supported containers and explicit footer placement, without recognizing whole screen shapes.
 - Composition context is a server-owned identity/entitlement/onboarding/capability snapshot. Public GET always creates anonymous context; private variants are tested but require a future verified-domain adapter, not client claims. Conditions are resolved by omission in Java. Native gates and backend authorization remain independent.
 - Acceptance evidence: six state/layout goldens, eleven shared negatives, unchanged legacy response, forged query/header context rejection; local 16 Java tests pass and PostgreSQL skips. Runtime JAR inspection found schema JSON only. Hosted current-head CI passed 17 tests without skips; Stephan peer-approved `f7b755a` and new-capability native live rendering passed. Durable 8080 was subsequently rebuilt and restarted on `f7b755a`; health UP, both capability responses 200, anonymous session 401. No production hosting or database change.
-- Native restoration evidence is same-client restore only, not process-relaunch persistence proof. Add a fresh-client/process restoration test in native follow-up. No database changes were applied. Preserve both scripts/ and db/ CI path prefixes when later reconciling dependent backend branches.
+- Automated native restoration evidence is same-client restore only; the later user-reported manual test covers close/reopen restoration. Add a fresh-client/process restoration test in native follow-up. No database changes were applied. Preserve both scripts/ and db/ CI path prefixes when later reconciling dependent backend branches.
 
 - Paired native #10 now at `5e44bef`; generalized factory source reviewed by Damon and all 18 mirrored schema/fixture files match backend `f7b755a` exactly. Native current-head hosted build/test is pending, so final native approval is pending. Stephan relaunched the installed app against default 8080 successfully. Backend #4 is ready for human review; no merge performed.
+
+### User-reported manual testing pass — 2026-12-08
+
+Stephan relayed the user’s “That works” response to the exact manual checklist for native build `5e44bef` on iPhone Air / iOS 26.1, using durable backend `f7b755a` at loopback 8080. Record this as user-reported manual acceptance, not a new automated run or an independently observed Damon test:
+
+- Fixed login layout with no field helper captions.
+- Native Supabase sign-in reaches “Session verified” with the verified user ID.
+- Closing and reopening Scout restores the same session.
+- Signing out returns to login.
+
+This supersedes earlier “manual sign-in unreported” entries. The relaunch result is distinct from automated same-client restore coverage; a fresh-client automated test remains a useful follow-up. No repeat test or credentials requested. Signup, recovery, onboarding persistence, production deployment and database application were not tested by this checklist. Native current-head hosted CI/review remains a separate prerequisite for expanding the foundation.
