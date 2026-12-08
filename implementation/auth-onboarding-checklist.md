@@ -10,6 +10,14 @@ Verified 2026-12-08 after user merges: backend develop `e5a9953` contains founda
 
 Canonical legacy wire definitions: `scout-backend/contracts/v1/` on Damon's `codex/damon-auth-contract` branch; schema revision 1, capability `auth-v1`. First implementation revision: backend commit `a95ede3`, [PR #4](https://github.com/22annajohnson/scout-backend/pull/4); subsequent session documentation is in the same PR. Current correction authority is `codex/damon-develop-contract-tests` at `3d1fd31` (same canonical bytes as native pin `ab3bc1d`); historical feature heads are preserved. Fixtures are mirrored byte-for-byte in iOS with a source revision/checksum, never independently edited.
 
+## Current deployment preparation
+
+Merged backend develop is now `af88455`: typed composition, presentation, reduced fixtures, provider-confirmed account boundary and the reviewed migration proposal are all present after the human merges. Historical merge-target incidents below remain audit history. No Supabase SQL application or hosting deployment has been verified.
+
+| Scope / owner | Dependencies | Acceptance | Status |
+| --- | --- | --- | --- |
+| Render development packaging — Damon; native HTTPS handoff — Stephan | Reviewed Docker/config; chosen Supabase region; Render service and privately entered configuration | Non-root image starts on PORT; styled login/session/me behavior; verified TLS DB readiness when enabled; actual hosted URL/native round trip before combined READY alert | [Backend #18](https://github.com/22annajohnson/scout-backend/pull/18) `3bc1539`, local image/smoke and91Java tests pass; hosted setup not yet performed |
+
 ## Immediate milestone (latest user instruction)
 
 Before any onboarding persistence expansion, native iOS must sign in through the supplied development Supabase project, send its access token to the local Spring Boot `GET /v1/session`, and receive the matching verified JWT user ID. Backend endpoint exists on the working branch and local anonymous requests return 401. User confirmed callback `scout://auth/callback` is allowlisted and supplied a dev account. Direct real-project backend proof passed. Stephan’s SignedSession.xcresult records native sign-in/BFF ID equality, restoration of the same identity, and local sign-out followed by no session. The persistence expansion gate is satisfied; manual checklist subsequently passed as recorded in the user-testing evidence below.
@@ -163,3 +171,11 @@ Stephan confirmed proposed `auth-flow-v1` is only an isolated draft name, not a 
 User subsequently merged #12 correctly into develop as `079e3f3`, then merged #13 into `codex/damon-develop-composition` as `f592371`, leaving presentation absent from develop. Develop now has typed composition and exactly the tree of `e70f526`; it still needs composition-v2 for the current native app. Backup `codex/backup-pr13-merge-20261208` preserves the latter merge.
 
 Damon opened [replacement #17](https://github.com/22annajohnson/scout-backend/pull/17), unchanged presentation head `c2e1105`, **directly against develop**. Its 26-file diff is identical to reviewed #13; no dependency or branch rewrite required. Fresh replacement CI/peer review requested. New order: #17 into develop, then retarget draft #14 to develop and recheck before human merge; repeat for #15 and #16. #5 remains an independent non-routed draft. All dependent draft states verified on GitHub. No merge, service restart, deployment or migration performed.
+
+### Render development preparation — 2026-12-08
+
+Damon inspected merged develop af88455, not old feature branches. Packaging PR #18 adds Docker/Render configuration, a detailed numbered setup guide, opt-in runtime-role proposal and CI container smoke checks. Official Render/Supabase/pgJDBC docs verified. Docker build and non-root/PORT/health/contract/401 smoke passed; all91Java tests passed against disposable local PostgreSQL, including restricted-role privileges and migration isolation;16CI guards and Markdown/YAML checks pass. Blueprint validates against Render's published JSON schema. No user secrets were requested or used.
+
+Current auth screens, /v1/session and /v1/me do not require JDBC. Enabling postgres profile proves a connection through readiness; it does not create onboarding APIs. No V001 migration is needed for those features/readiness. V001 remains a separately approved application step for development project lrcpifrphqymisfdltue only; its schema/table/RLS/group effects are documented. The new scout_dev_runtime role proposal grants connectivity only, requires private password setup and a PUBLIC-privilege audit, and has not been applied. Migration-owner credentials never enter Render.
+
+Pending user-controlled configuration: Supabase region/exact session-pooler host and project CA, privately configured runtime password, Render development service and HTTPS URL. Final native HTTPS base URL goes to Stephan after public checks; he owns one combined READY alert after actual authenticated hosted testing. No hosted readiness, deployment, SQL application, production change or new manual acceptance is claimed. Until human merge, deployment branch is codex/damon-render-development; auto-deploys are off. Current service on localhost remains unchanged.
