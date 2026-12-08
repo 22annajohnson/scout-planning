@@ -1,5 +1,8 @@
 # Tech Plan: Scout V2 Onboarding
 
+> Current execution authority (2026-12-08): [shared auth/onboarding checklist](../auth-onboarding-checklist.md). Native SwiftUI → one Java/Spring Boot BFF with separate presentation and domain modules → Supabase PostgreSQL; native Supabase Auth owns credentials and sessions. The checklist supersedes historical sequencing and ticket estimates below. Old feature examples remain proposals, not deployed functionality.
+
+
 **Status:** Proposed · **Scope:** iOS + backend/BFF · **Design:** [07 / Onboarding](https://www.figma.com/design/qEktHx6Uo52KgAYNt4VHw3/Scout-V2?node-id=143-2).
 
 Authenticated account → welcome → basics → location → sport → photo → ready → Swipe Deck. Require name, age and starting sport; location/photo are optional. Defer bio, level, availability, traits, preferences and additional photos to Profile → Edit card. Do not manufacture a community score for a new player.

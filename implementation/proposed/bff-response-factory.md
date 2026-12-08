@@ -1,6 +1,9 @@
 # Tech Plan: Component-driven BFF and iOS Factory
 
-**Status:** Proposed · **Author:** Stephan · **First slice:** Swipe · **Scope:** endpoint templates, Spring Boot BFF with Supabase and native iOS component registry.
+> Current execution authority (2026-12-08): [shared auth/onboarding checklist](../auth-onboarding-checklist.md). Native SwiftUI → one Java/Spring Boot BFF with separate presentation and domain modules → Supabase PostgreSQL; native Supabase Auth owns credentials and sessions. The checklist supersedes historical sequencing and ticket estimates below. Old feature examples remain proposals, not deployed functionality.
+
+
+**Status:** Proposed · **Author:** Stephan · **First slice:** Authentication, then onboarding · **Scope:** endpoint templates, Spring Boot BFF with Supabase and native iOS component registry.
 
 ## 1. What we are building
 
@@ -29,7 +32,7 @@ Logical routes below are proposals; publish their Spring Boot base URL and paths
 | `GET /v1/tabs/profile` | `profile_tab` | Future profile template; owner/public authorization remains explicit |
 | `POST /v1/swipe/decisions` | No UI template | Typed business outcome; does not return a replacement arbitrary UI tree |
 
-Only Swipe is implementation scope. Other tab routes establish the pattern, not approval to build those screens. Template identity never grants data access.
+The current authorized first slice is authentication and onboarding; see the shared checklist. Swipe routes below remain future examples. Template identity never grants data access.
 
 ## 3. Resolved response example
 

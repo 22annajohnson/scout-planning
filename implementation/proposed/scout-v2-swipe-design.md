@@ -1,5 +1,8 @@
 # Tech Plan: Scout V2 Swipe Design
 
+> Current execution authority (2026-12-08): [shared auth/onboarding checklist](../auth-onboarding-checklist.md). Native SwiftUI → one Java/Spring Boot BFF with separate presentation and domain modules → Supabase PostgreSQL; native Supabase Auth owns credentials and sessions. The checklist supersedes historical sequencing and ticket estimates below. Old feature examples remain proposals, not deployed functionality.
+
+
 **Status:** Proposed · **Author:** Stephan · **Scope:** iOS + backend · **Design:** [06 / Swipe Card](https://www.figma.com/design/qEktHx6Uo52KgAYNt4VHw3/Scout-V2?node-id=33-2).
 
 Build the complete swipe card and its collapsed/expanded navigation. Keep photos, availability browsing and card scrolling independent from Pass / Invite / Connect. Other tab screens and previous explorations are outside this plan.
