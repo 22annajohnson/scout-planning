@@ -8,17 +8,22 @@ Native SwiftUI renders versioned component trees. Native Supabase integration ow
 
 Verified 2026-12-08: backend develop `3c86a3a` contains CI/documentation only. [Bootstrap PR #3](https://github.com/22annajohnson/scout-backend/pull/3), head `6f1bd8a`, remains open/unmerged; its successful historical CI is not deployment evidence. It was authored by a predecessor agent; Damon will not modify its branch. New work branches from it with explicit PR dependencies. Planning develop `6610d4e` already selects Spring Boot, but older first-slice/implementation claims are superseded here. No Supabase configuration, database migration or hosting deployment has been verified live.
 
-Canonical wire definitions: `scout-backend/contracts/v1/` on Damon's `codex/damon-auth-contract` branch; schema revision 1, capability `auth-v1`. Immutable commit reference will be recorded at PR publication. Fixtures are mirrored byte-for-byte in iOS with a source revision/checksum, never independently edited.
+Canonical wire definitions: `scout-backend/contracts/v1/` on Damon's `codex/damon-auth-contract` branch; schema revision 1, capability `auth-v1`. First implementation revision: backend commit `a95ede3`, [PR #4](https://github.com/22annajohnson/scout-backend/pull/4); subsequent session documentation is in the same PR. Latest head is authoritative for review. Fixtures are mirrored byte-for-byte in iOS with a source revision/checksum, never independently edited.
+
+## Immediate milestone (latest user instruction)
+
+Before any onboarding persistence expansion, native iOS must sign in through the supplied development Supabase project, send its access token to the local Spring Boot `GET /v1/session`, and receive the matching verified JWT user ID. Backend endpoint exists on the working branch and local anonymous requests return 401. Real native sign-in evidence is still pending. Agreed callback `scout://auth/callback`; exact Supabase allowlist entry and a confirmed dev account require user setup.
 
 ## Delivery checklist
 
 | ID | Scope / owner | Dependencies | Acceptance criteria and validation | State / PR |
 | --- | --- | --- | --- | --- |
 | F0 | Runtime baseline — predecessor; human merge | Bootstrap review | Build/JWT/PostgreSQL checks pass for current head; merge and deployment recorded separately | Reviewed, unmerged: backend #3 |
-| F1 | Minimal schema, fixtures, validated public login GET — Damon | F0 branch; Stephan agreement | Stable unique IDs; required slots; bounded trees; allowlisted native operations/navigation; no passwords/value bindings; missing capability rejected; positive/negative schema and HTTP tests | In progress |
-| F2 | Native factory + first live login render — Stephan | F1 fixture revision | Consume same fixture, render native secure inputs, show safe unsupported fallback; live local BFF response rendered; account/session isolation tests | In progress; branch `codex/stephan-native-auth` |
+| S0 | Real native Supabase → BFF session proof — both | Confirmed dev account; native SDK; running BFF | `/v1/session` returns 200 with SDK user ID; wrong token rejected; no credential/token logging; callback configured; evidence from real project | In progress; blocks persistence expansion |
+| F1 | Minimal schema, fixtures, validated public login GET — Damon | F0 branch; Stephan agreement | Stable unique IDs; required slots; bounded trees; allowlisted native operations/navigation; no passwords/value bindings; missing capability rejected; positive/negative schema and HTTP tests | Implemented locally; [backend #4](https://github.com/22annajohnson/scout-backend/pull/4), peer review pending |
+| F2 | Native factory + first live login render — Stephan | F1 fixture revision | Consume same fixture, render native secure inputs, show safe unsupported fallback; live local BFF response rendered; account/session isolation tests | In progress; [native foundation #9](https://github.com/22annajohnson/scout-ios/pull/9), factory follows |
 | F3 | Auth screen compositions and native operations — Damon (wire), Stephan (native) | F1/F2 checkpoint; provider/legal config for live operations | Login/create/verify/recovery/error compositions; native result gates success states; invalid links, cancellation, offline and stale session handled; no BFF password actions | Pending |
-| F4 | Verified-user bootstrap API — Damon | F0/F1 | Access token validated plus provider-confirmed nonanonymous user; no client verification flag trusted; provider outage fails closed; 401/403/503 tests | Pending |
+| F4 | Verified-user bootstrap API — Damon | F0/F1/S0 | Access token validated plus provider-confirmed nonanonymous user; no client verification flag trusted; provider outage fails closed; 401/403/503 tests | Pending |
 | F5 | Reviewed migration + resumable draft persistence — Damon | F4; migration peer review before application | Unexposed app schema; restricted runtime role; explicit migration command; per-user queries; pure GET; optimistic revision and durable actor/key idempotency; cross-user, race, invalid body and lost-response tests | Pending |
 | F6 | Six onboarding compositions/state machine — Damon (wire/domain), Stephan (views) | F2/F4/F5; age policy for completion | Welcome/basics/location/sport/photo/ready; reachable Back does not mutate; optional skip; pickleball only; completion atomic and revalidated; resumed values and safe routes | Pending |
 | F7 | Optional location — Damon (persistence), Stephan (permission) | Precision/retention policy | Explicit consent; bounded coordinates; private coarse area; denial/no-fix skip; no coordinates in public response/logs | Policy blocked; skip independent |
@@ -38,9 +43,9 @@ Canonical wire definitions: `scout-backend/contracts/v1/` on Damon's `codex/damo
 
 | Blocker | Evidence / tried | Exact unblock / owner | Independent work |
 | --- | --- | --- | --- |
-| Minimum age and age vs DOB storage | Figma asks integer age; earlier plan leaves policy open; asked user | User supplies eligibility/storage policy; production completion stays disabled meanwhile | Contract/state machine/tests with explicit test-only policy |
-| Terms/Privacy URLs | No approved URLs supplied; asked user | User supplies approved HTTPS URLs | Render legal identifiers with native unavailable state; do not invent links |
-| Supabase provider setup | No project/redirect configuration verified | User supplies dev project; verify asymmetric JWT, email confirmation/recovery redirects and native integration | Local signed-JWKS tests and public screens |
+| Age policy | User confirmed minimum 18 on 2026-12-08; design asks integer age | Enforce 18+; retain entered age, never infer DOB; revisit aging/retention before broader release | Resolved for initial design |
+| Terms/Privacy URLs | User confirms URLs not available yet | User supplies approved HTTPS URLs | Render legal identifiers with native unavailable state; do not invent links |
+| Supabase provider setup | Project supplied; public ES256 JWKS and confirmation-required email auth verified | User adds/confirms scout://auth/callback allowlist and signs in with confirmed dev account; native round trip still pending | Local signed-JWKS tests and public screens |
 | Location precision/retention | Earlier plan says unresolved | User approves policy before retaining location | Skip path; validation boundaries |
 | Photo storage | No owned upload implementation/configuration established | Agree bucket/limits/processing and server ownership verification with Stephan; review before enabling | Optional photo skip and native picker cancellation |
 | Human review/merge/deploy | Bootstrap remains open | User reviews/merges in dependency order and explicitly approves target environment changes | Isolated stacked PRs and local integration |
@@ -49,3 +54,5 @@ Canonical wire definitions: `scout-backend/contracts/v1/` on Damon's `codex/damo
 
 - Damon inspected repository guidance, actual PR state, Figma login frame `262:3970` and onboarding metadata. First page-level design-context calls failed; concrete login frame worked. No design or provider state changed.
 - Stephan confirms ownership of `codex/stephan-native-auth` from iOS develop `3f63b24`, preserving existing staged work.
+
+- Updated milestone: user supplied development Supabase project; public probes confirmed ES256 and email confirmation required. Backend running locally on 127.0.0.1:8080 from contract branch. No credentials/DB changes made; real user token not yet exercised. Minimum age 18 confirmed; legal URLs unavailable.
