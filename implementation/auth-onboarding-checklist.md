@@ -109,3 +109,12 @@ Typed Java presentation objects select semantic token categories and bounded ins
 ### User-reported styling acceptance — 2026-12-08
 
 Stephan relayed “That all looks good” after the style handoff for native `712627e` against backend `4bb7342`: normal login appearance, field placeholder/cursor/alignment and the alternate-style screenshot. Record as user-reported styling acceptance only, not expanded authentication/onboarding success. Damon’s review verified all 35 composition/style mirrors and the saved 21-pass/one-skip native suite. One nonblocking notice-accent default mismatch was sent to Stephan for correction; current-head hosted CI and final review remain pending. No repeat manual login test requested.
+
+### Approved Scout branding compatibility — 2026-12-08
+
+Damon inspected the approved [brand handoff](https://www.figma.com/design/qEktHx6Uo52KgAYNt4VHw3/Scout-V2?node-id=283-226) and current login/header design context. Stephan confirmed the same geometry: auth wordmark 112 × 27.691 in the existing 44-point navigation row; onboarding’s 96-point variant is native preview/future work only.
+
+- Decision agreed by both owners: reuse `AuthNavigation` with `brand: SCOUT` as the semantic bundled-primary-brand slot. Render the approved mint artwork in original colors/proportions; `foreground` does not recolor the logo. Container alignment, padding and background remain BFF-controlled, and Java still determines node inclusion/order. No new arbitrary image URLs, assets or tint expressions are accepted.
+- No backend code, contract/schema, golden fixture or native provenance changes are needed for this branding update. Artwork import and auth-slot rendering belong to Stephan. A future separately selectable logo size/variant would require an explicit typed contract decision; do not infer it from screen/template IDs.
+- Backend readiness verified on unchanged durable `4bb7342`: health UP, composition-v2 login HTTP 200 with SCOUT/back=false, leading alignment and zero navigation inset; anonymous session HTTP 401. No auth behavior or database changes.
+- Stephan owns bundled-asset visual/geometry and installed-build verification, followed by one combined manual branding handoff. Backend readiness was sent directly to him; no user backend preparation is required. User branding acceptance has not yet been reported.
