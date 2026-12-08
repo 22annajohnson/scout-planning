@@ -12,7 +12,7 @@ Canonical wire definitions: `scout-backend/contracts/v1/` on Damon's `codex/damo
 
 ## Immediate milestone (latest user instruction)
 
-Before any onboarding persistence expansion, native iOS must sign in through the supplied development Supabase project, send its access token to the local Spring Boot `GET /v1/session`, and receive the matching verified JWT user ID. Backend endpoint exists on the working branch and local anonymous requests return 401. Real native sign-in evidence is still pending. Agreed callback `scout://auth/callback`; exact Supabase allowlist entry and a confirmed dev account require user setup.
+Before any onboarding persistence expansion, native iOS must sign in through the supplied development Supabase project, send its access token to the local Spring Boot `GET /v1/session`, and receive the matching verified JWT user ID. Backend endpoint exists on the working branch and local anonymous requests return 401. User confirmed callback `scout://auth/callback` is allowlisted and supplied a dev account. Direct real-project backend proof passed; Stephan reports native sign-in/BFF ID equality passed, but session-restoration validation is still being fixed before integration handoff.
 
 ## Delivery checklist
 
@@ -45,7 +45,7 @@ Before any onboarding persistence expansion, native iOS must sign in through the
 | --- | --- | --- | --- |
 | Age policy | User confirmed minimum 18 on 2026-12-08; design asks integer age | Enforce 18+; retain entered age, never infer DOB; revisit aging/retention before broader release | Resolved for initial design |
 | Terms/Privacy URLs | User confirms URLs not available yet | User supplies approved HTTPS URLs | Render legal identifiers with native unavailable state; do not invent links |
-| Supabase provider setup | Project supplied; public ES256 JWKS and confirmation-required email auth verified | User adds/confirms scout://auth/callback allowlist and signs in with confirmed dev account; native round trip still pending | Local signed-JWKS tests and public screens |
+| Supabase provider setup | Project supplied; public ES256 JWKS and confirmation-required email auth verified | Callback allowlist confirmed by user; real-project backend session verified; Stephan completes native restore/round-trip suite | Local signed-JWKS tests and public screens |
 | Location precision/retention | Earlier plan says unresolved | User approves policy before retaining location | Skip path; validation boundaries |
 | Photo storage | No owned upload implementation/configuration established | Agree bucket/limits/processing and server ownership verification with Stephan; review before enabling | Optional photo skip and native picker cancellation |
 | Human review/merge/deploy | Bootstrap remains open | User reviews/merges in dependency order and explicitly approves target environment changes | Isolated stacked PRs and local integration |
@@ -56,3 +56,12 @@ Before any onboarding persistence expansion, native iOS must sign in through the
 - Stephan confirms ownership of `codex/stephan-native-auth` from iOS develop `3f63b24`, preserving existing staged work.
 
 - Updated milestone: user supplied development Supabase project; public probes confirmed ES256 and email confirmation required. Backend running locally on 127.0.0.1:8080 from contract branch. No credentials/DB changes made; real user token not yet exercised. Minimum age 18 confirmed; legal URLs unavailable.
+
+### Durable local setup and real-project backend proof — 2026-12-08
+
+- `/Users/anna/scout-backend` switched from clean documentation baseline to Damon-owned `codex/damon-auth-contract` at `cd0bd0b`; `/Users/anna/scout-backend-wt` preserved unchanged. Implementation also preserved remotely in backend PR #4 and temporary isolated checkout.
+- Installed Temurin JDK 21 under the user JavaVirtualMachines directory; macOS `java` and `java_home -v 21` resolve it. Ignored local `.env` supplies the development project URL and loopback port 8080. No database profile or private service-role key configured.
+- Rebuilt JAR locally: 11 Java tests passed, PostgreSQL skipped locally. Hosted current-head CI passed all 12 tests with PostgreSQL. Running durable checkout responds health UP at `http://127.0.0.1:8080`.
+- Direct smoke test signed in with the provided dev account against real Supabase and called local `/v1/session`: HTTP 200 and exact match with Supabase user ID. Tokens/passwords were never printed or committed. This is backend proof, not a substitute for native simulator proof.
+- Stephan reports actual native sign-in → BFF ID equality succeeded, followed by a failing session-restore assertion. Owner Stephan is investigating native storage/test-host interaction; persistence expansion remains gated until the native integration suite is verified. No further Supabase dashboard action/private value is currently required for this checkpoint.
+- Backend #4 and planning #8 were peer-approved at cd0bd0b / 2eeaf0c respectively. This checklist evidence update requires fresh peer review. Native #9 is back in AI review after asset-format correction at 7a5d7d9; hosted native check pending. No PR merged or service deployed.
