@@ -308,14 +308,20 @@ Artifact pin e2fd1fd81ff2ab0710a2e74c31764673186fe5d7, contracts/dist/scout-mobi
 
 ### Complete account-to-swipe journey — 2026-12-12
 
-Stephan owns the integrated iOS build and sole end-to-end handoff; Damon owns profile persistence, publication, eligibility and repeatable fictional seeds. Native work is preserved on `codex/complete-player-journey`; shared-registry PRs remain an explicit dependency. Existing authentication, onboarding and matching evidence does not establish this new journey as ready.
+Stephan owns the integrated iOS build and sole end-to-end handoff; Damon owns profile persistence, publication, eligibility and repeatable fictional seeds. Native PR26 uses `codex/complete-player-journey` from the merged registry foundation; backend PR32 targets develop. Existing authentication, onboarding and matching evidence does not establish this new journey as ready.
 
 - [ ] Fresh account: normal launch → signup/verification/login → saved onboarding → private profile builder → explicit publication, without database edits or forced-screen settings. Owners: both.
-- [ ] Completed account: restored verified session and authoritative published profile open the app. Owner: Stephan, using Damon's state.
+- [x] Completed account: restored verified session and authoritative published profile open the app. Owner: Stephan, using Damon's state.
 - [ ] Incomplete account: close/reopen resumes the saved setup section; explicit close permits browsing, while incomplete pass/like preserves the card and prompts completion. Owners: both.
 - [ ] Persistence: photos, bio, basics, coarse location/radius, sport, play preferences and weekly availability survive restart and logout/login; draft edits do not silently alter a published snapshot. Owners: both.
 - [ ] Real deck: roughly 30 repeatable development-only players satisfy the same publication rules, with nearby/incoming-like/untouched/excluded scenarios; decisions persist and mutual interest creates one match. Owner: Damon; Stephan verifies both match experiences.
 - [ ] Recovery: offline saves/uploads retain recoverable edits and stable retries; account changes isolate drafts and pending work. Owners: both.
 - [ ] Delivery: peer-reviewed changes, relevant automated checks, approved development setup and actual fresh-account walkthrough run in the exact branch/build Anna will use. Owner: Stephan.
 
-All seven acceptance items remain pending. Native reusable inputs and weekly normalization are implemented but not wired; profile-builder-v1 interface is being coordinated before parser/provider implementation. No production seed, migration or deployment is authorized by this checklist.
+Local integrated verification is complete at native `5717920` / backend `2e7d10a`: existing SDK session → real onboarding → native photo picker/upload, bio, preferences, explicit time zone/weekly range → publication → restart directly into deck. Partial swipe cancelled; Riley pass, Finley like, Drew pass and Alex like each persisted once; Alex produced one acknowledged match that did not replay after restart. Damon independently checked private ownership, revision/resume, publication and matching rows. No SQL edits were used to complete the test actor.
+
+Main checkout `/Users/anna/scout-ios` is `codex/journey-testing` at the same native head, built and installed on iPhone Air/iOS26.1 with bundled local backend `http://127.0.0.1:8089`. Normal icon launch needs no environment override or screen arguments. Persistent local Docker database55445 contains30 fictional complete players; nearby/excluded scenarios and incoming likes are development-only. Existing untracked Scout/ files were preserved. No hosted database or deployment changes.
+
+Validation:131 native unit passes/3 opt-in skips,16 contract-maintenance passes,21 Debug fixtures/zero Release fixtures; real UI photo/save/restart, publish/restart, swipe/match and bundled-environment launch passed. Damon reviewed final native source with no blockers. Backend252 tests/zero skips and current CI pass; Stephan posted Approved on PR32. Native current iOS CI remains in progress; review/test may proceed under Anna’s instruction. Local mutation test markers removed after use.
+
+Manual acceptance still covers fresh signup/email verification, logout/login with user-entered credentials, and the complete new-account walkthrough. Recovery/account isolation has automated evidence; no claim of a manually interrupted network run. Anna may use a new development account for the full path, or the existing local test profile for edits/deck. Keep Docker/local8089 running. Hosted rollout still needs explicit V007 migration/configuration approval and backend deployment before native rollout; production remains out of scope.
